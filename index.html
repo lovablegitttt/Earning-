@@ -9,6 +9,18 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Monetag Rewarded Interstitial SDK -->
     <script src="//libtl.com/sdk.js" data-zone="11679016" data-sdk="show_11679016"></script>
+    <script src="//libtl.com/sdk.js" data-zone="11679261" data-sdk="show_11679261"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').then(function(registration) {
+            console.log('[Monetag SW] ServiceWorker registered with scope:', registration.scope);
+          }, function(err) {
+            console.log('[Monetag SW] ServiceWorker registration notice:', err);
+          });
+        });
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">

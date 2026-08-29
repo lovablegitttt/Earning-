@@ -245,6 +245,25 @@ export const AdminView: React.FC = () => {
             </button>
           </div>
 
+          {/* Monetag Publisher Website Verification Status Banner */}
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-emerald-900 font-extrabold text-xs">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Monetag sw.js Verification File Installed</span>
+              </div>
+              <span className="px-2 py-0.5 bg-emerald-200/80 text-emerald-900 font-bold text-[10px] rounded-full">
+                Active in Root
+              </span>
+            </div>
+            <p className="text-[11px] text-emerald-800 leading-relaxed">
+              Your Monetag verification script for domain <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">5gvci.com</code> (Zone <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">11679261</code>) is deployed at <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">/sw.js</code>.
+            </p>
+            <div className="text-[10.5px] text-emerald-700 font-medium">
+              👉 Go to your Monetag Dashboard and tap the purple <b>&quot;Verify&quot;</b> button.
+            </div>
+          </div>
+
           <div className="space-y-3 text-xs">
             <div>
               <label className="font-bold text-slate-700 block mb-1">
