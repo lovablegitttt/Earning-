@@ -257,7 +257,7 @@ export const AdminView: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] text-emerald-800 leading-relaxed">
-              Your Monetag verification script for domain <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">5gvci.com</code> (Zone <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">11679261</code>) is deployed at <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">/sw.js</code>.
+              Your Monetag verification script for domain <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">3nbf4.com</code> (Zone <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">11681512</code>) is deployed at <code className="bg-white/80 px-1 py-0.5 rounded font-mono font-bold">/sw.js</code>.
             </p>
             <div className="text-[10.5px] text-emerald-700 font-medium">
               👉 Go to your Monetag Dashboard and tap the purple <b>&quot;Verify&quot;</b> button.

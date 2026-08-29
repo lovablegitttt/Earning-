@@ -7,9 +7,60 @@
     <meta name="description" content="Watch-to-Earn Telegram Mini App with Monetag rewarded ad integrations, tasks, referral rewards, and secure owner monetization panel." />
     <!-- Telegram Mini App Script -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      (function() {
+        if (window.Telegram && window.Telegram.WebApp) {
+          try {
+            var webApp = window.Telegram.WebApp;
+            // Provide a graceful CloudStorage fallback to prevent SDK v6.0 console warnings
+            if (!webApp.CloudStorage) {
+              var storageStub = {
+                setItem: function(key, val, cb) {
+                  try { localStorage.setItem('tg_cs_' + key, val); if (cb) cb(null, true); } catch(e) { if (cb) cb(e, false); }
+                },
+                getItem: function(key, cb) {
+                  try { var v = localStorage.getItem('tg_cs_' + key); if (cb) cb(null, v || ''); } catch(e) { if (cb) cb(e, ''); }
+                },
+                getItems: function(keys, cb) {
+                  try {
+                    var out = {};
+                    (keys || []).forEach(function(k) { out[k] = localStorage.getItem('tg_cs_' + k) || ''; });
+                    if (cb) cb(null, out);
+                  } catch(e) { if (cb) cb(e, {}); }
+                },
+                removeItem: function(key, cb) {
+                  try { localStorage.removeItem('tg_cs_' + key); if (cb) cb(null, true); } catch(e) { if (cb) cb(e, false); }
+                },
+                removeItems: function(keys, cb) {
+                  try { (keys || []).forEach(function(k) { localStorage.removeItem('tg_cs_' + k); }); if (cb) cb(null, true); } catch(e) { if (cb) cb(e, false); }
+                },
+                getKeys: function(cb) {
+                  try {
+                    var res = [];
+                    for (var i = 0; i < localStorage.length; i++) {
+                      var k = localStorage.key(i);
+                      if (k && k.indexOf('tg_cs_') === 0) res.push(k.substring(6));
+                    }
+                    if (cb) cb(null, res);
+                  } catch(e) { if (cb) cb(e, []); }
+                }
+              };
+              Object.defineProperty(webApp, 'CloudStorage', {
+                value: storageStub,
+                writable: true,
+                configurable: true,
+                enumerable: false
+              });
+            }
+          } catch (err) {
+            // Ignore shim errors
+          }
+        }
+      })();
+    </script>
     <!-- Monetag Rewarded Interstitial SDK -->
     <script src="//libtl.com/sdk.js" data-zone="11679016" data-sdk="show_11679016"></script>
-    <script src="//libtl.com/sdk.js" data-zone="11679261" data-sdk="show_11679261"></script>
+    <script src="//libtl.com/sdk.js" data-zone="11681512" data-sdk="show_11681512"></script>
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function() {
