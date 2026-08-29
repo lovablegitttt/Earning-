@@ -39,7 +39,7 @@ const WEB_APP_URL = '${currentAppUrl}';
 
 const bot = new TelegramBot(TOKEN, { polling: true });
 
-console.log('🤖 Monetag Earn Telegram Bot is running...');
+console.log('🤖 PayPlus Telegram Bot is running...');
 
 // /start command with Inline Mini App Launch Button
 bot.onText(/\\/start(.*)/, (msg, match) => {
@@ -48,13 +48,13 @@ bot.onText(/\\/start(.*)/, (msg, match) => {
   const startParam = match[1] ? match[1].trim() : '';
 
   const welcomeMessage = \`👋 Welcome, <b>\${firstName}</b>!\\n\\n\` +
-    \`💰 Earn daily crypto & cash rewards by watching sponsored ads and completing quick tasks.\\n\\n\` +
+    \`💰 Earn daily cash & crypto by watching short video ads and completing micro-tasks.\\n\\n\` +
     \`✨ <b>How it works:</b>\\n\` +
-    \`1. Tap the button below to launch the Mini App\\n\` +
-    \`2. Watch Monetag Rewarded Ads\\n\` +
-    \`3. Spin the Daily Wheel for bonus coins\\n\` +
-    \`4. Withdraw to TON, USDT, or Telegram Stars!\\n\\n\` +
-    \`🎁 <i>You received a 350 Coins Welcome Bonus!</i>\`;
+    \`1. Tap the button below to launch PayPlus Mini App\\n\` +
+    \`2. Watch Monetag Video Ads ($0.30 per ad)\\n\` +
+    \`3. Complete Sponsor micro-tasks\\n\` +
+    \`4. Withdraw to USDT TRC20, PayPal, Mobile Top-Up, or TON!\\n\\n\` +
+    \`🎁 <i>You received a $0.40 Welcome Bonus!</i>\`;
 
   const webAppUrlWithParam = startParam 
     ? \`\${WEB_APP_URL}?start=\${startParam}\` 
@@ -66,18 +66,18 @@ bot.onText(/\\/start(.*)/, (msg, match) => {
       inline_keyboard: [
         [
           {
-            text: '🚀 Open Monetag Earn App',
+            text: '🚀 Open PayPlus Mini App',
             web_app: { url: webAppUrlWithParam }
           }
         ],
         [
           {
-            text: '👥 Invite Friends & Earn 15%',
-            switch_inline_query: 'Join Monetag Earn Bot and get 350 Coins bonus!'
+            text: '👥 Invite Friends & Earn $0.75',
+            switch_inline_query: 'Join PayPlus Bot and get $0.40 bonus!'
           },
           {
             text: '📢 Official Channel',
-            url: 'https://t.me/telegram'
+            url: 'https://t.me/PayPlusNews'
           }
         ]
       ]
@@ -87,16 +87,16 @@ bot.onText(/\\/start(.*)/, (msg, match) => {
 
 // /earn command
 bot.onText(/\\/earn/, (msg) => {
-  bot.sendMessage(msg.chat.id, '⚡ Ready to earn? Tap below to start watching ads:', {
+  bot.sendMessage(msg.chat.id, '⚡ Ready to earn? Tap below to start watching video ads:', {
     reply_markup: {
-      inline_keyboard: [[{ text: '🎬 Watch Ads & Earn Coins', web_app: { url: WEB_APP_URL } }]]
+      inline_keyboard: [[{ text: '🎬 Watch Ads & Earn $0.30', web_app: { url: WEB_APP_URL } }]]
     }
   });
 });
 
-// /balance command
-bot.onText(/\\/balance/, (msg) => {
-  bot.sendMessage(msg.chat.id, '💳 Open your wallet inside the Mini App to check balance and withdraw:', {
+// /wallet command
+bot.onText(/\\/wallet/, (msg) => {
+  bot.sendMessage(msg.chat.id, '💳 Open your wallet inside PayPlus to check balance and cash out:', {
     reply_markup: {
       inline_keyboard: [[{ text: '💼 View Wallet & Cashout', web_app: { url: WEB_APP_URL } }]]
     }
@@ -104,37 +104,37 @@ bot.onText(/\\/balance/, (msg) => {
 });`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl shadow-cyan-950/50 flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl bg-white border border-amber-900/10 rounded-[32px] overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-slate-850 border-b border-slate-800">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#FAF7EE] border-b border-amber-200/70">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-2xl bg-[#F6F0DC] border border-[#E9DFBE] flex items-center justify-center text-amber-700 font-bold shadow-xs">
               <Bot className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-100">Telegram Bot & Monetag Setup</h3>
-              <p className="text-xs text-slate-400">Launch your own monetized bot on Telegram</p>
+              <h3 className="font-black text-base text-slate-900">Telegram Bot &amp; Monetag Setup</h3>
+              <p className="text-xs text-slate-500 font-medium">Deploy your monetized Telegram Mini App</p>
             </div>
           </div>
 
           <button
             id="btn-close-bot-modal"
             onClick={() => setShowBotSetupModal(false)}
-            className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
+            className="p-1.5 rounded-xl bg-white border border-amber-200 text-slate-500 hover:text-slate-800 transition-colors shadow-xs"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-800 bg-slate-900 px-5 pt-2 gap-2">
+        <div className="flex border-b border-amber-100 bg-[#FAF7EE] px-6 pt-2 gap-2">
           <button
             onClick={() => setActiveTab('botfather')}
-            className={`pb-2.5 px-3 text-xs font-bold flex items-center gap-1.5 border-b-2 transition-all ${
+            className={`pb-2.5 px-3 text-xs font-black flex items-center gap-1.5 border-b-2 transition-all ${
               activeTab === 'botfather'
-                ? 'border-cyan-400 text-cyan-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-900'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <ListOrdered className="w-4 h-4" />
@@ -142,10 +142,10 @@ bot.onText(/\\/balance/, (msg) => {
           </button>
           <button
             onClick={() => setActiveTab('code')}
-            className={`pb-2.5 px-3 text-xs font-bold flex items-center gap-1.5 border-b-2 transition-all ${
+            className={`pb-2.5 px-3 text-xs font-black flex items-center gap-1.5 border-b-2 transition-all ${
               activeTab === 'code'
-                ? 'border-cyan-400 text-cyan-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-900'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <Code2 className="w-4 h-4" />
@@ -153,10 +153,10 @@ bot.onText(/\\/balance/, (msg) => {
           </button>
           <button
             onClick={() => setActiveTab('monetag')}
-            className={`pb-2.5 px-3 text-xs font-bold flex items-center gap-1.5 border-b-2 transition-all ${
+            className={`pb-2.5 px-3 text-xs font-black flex items-center gap-1.5 border-b-2 transition-all ${
               activeTab === 'monetag'
-                ? 'border-cyan-400 text-cyan-400'
-                : 'border-transparent text-slate-400 hover:text-slate-200'
+                ? 'border-amber-500 text-amber-900'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
             <Sparkles className="w-4 h-4" />
@@ -165,19 +165,19 @@ bot.onText(/\\/balance/, (msg) => {
         </div>
 
         {/* Tab Content */}
-        <div className="p-5 overflow-y-auto space-y-4 flex-1 text-slate-300 text-xs leading-relaxed">
+        <div className="p-6 overflow-y-auto space-y-4 flex-1 text-slate-700 text-xs leading-relaxed">
           {activeTab === 'botfather' && (
             <div className="space-y-4">
-              <div className="p-3 bg-cyan-950/30 border border-cyan-500/30 rounded-2xl">
-                <div className="font-bold text-cyan-300 mb-1 flex items-center gap-1.5">
-                  <Terminal className="w-4 h-4" />
+              <div className="p-3.5 bg-[#FAF7EE] border border-amber-200/80 rounded-2xl">
+                <div className="font-black text-slate-900 mb-1 flex items-center gap-1.5">
+                  <Terminal className="w-4 h-4 text-amber-700" />
                   <span>Your Mini App Production URL</span>
                 </div>
-                <div className="flex items-center justify-between gap-2 bg-slate-900/90 p-2.5 rounded-xl font-mono text-[11px] text-slate-200 border border-slate-700">
+                <div className="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl font-mono text-[11px] text-slate-800 border border-amber-200 shadow-xs">
                   <span className="truncate">{currentAppUrl}</span>
                   <button
                     onClick={() => copyToClipboard(currentAppUrl, 'app_url')}
-                    className="p-1.5 bg-slate-800 hover:bg-slate-700 text-cyan-400 rounded-lg shrink-0 transition-colors"
+                    className="p-1.5 gold-btn-gradient text-slate-950 font-bold rounded-lg shrink-0"
                   >
                     {copiedSection === 'app_url' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
@@ -186,45 +186,26 @@ bot.onText(/\\/balance/, (msg) => {
 
               <div className="space-y-3">
                 <div className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs shrink-0 mt-0.5">
                     1
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-100 text-xs">Create Bot with @BotFather</h4>
-                    <p className="text-slate-400 mt-0.5">
-                      Open <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline">@BotFather</a> on Telegram, send <code className="text-pink-400 bg-slate-800 px-1 py-0.5 rounded">/newbot</code>, choose a name and username (e.g. <code className="text-cyan-300">MyMonetagEarnBot</code>).
+                    <h4 className="font-extrabold text-slate-900 text-xs">Create Bot with @BotFather</h4>
+                    <p className="text-slate-600 mt-0.5">
+                      Open <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-bold underline">@BotFather</a> on Telegram, send <code className="text-amber-800 bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">/newbot</code>, choose a name and username (e.g. <code className="text-slate-900 font-bold">Pay_Plus_Bot</code>).
                     </p>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-xs shrink-0 mt-0.5">
                     2
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-100 text-xs">Configure Telegram Mini App (Menu Button)</h4>
-                    <p className="text-slate-400 mt-0.5">
-                      In BotFather, send <code className="text-pink-400 bg-slate-800 px-1 py-0.5 rounded">/newapp</code> or <code className="text-pink-400 bg-slate-800 px-1 py-0.5 rounded">/setmenubutton</code>, select your bot, and paste your Mini App Web URL above.
+                    <h4 className="font-extrabold text-slate-900 text-xs">Configure Telegram Mini App (Menu Button)</h4>
+                    <p className="text-slate-600 mt-0.5">
+                      In BotFather, send <code className="text-amber-800 bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">/newapp</code> or <code className="text-amber-800 bg-amber-100 px-1 py-0.5 rounded font-mono font-bold">/setmenubutton</code>, select your bot, and paste your Mini App Web URL above.
                     </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-3">
-                  <div className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">
-                    3
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-100 text-xs">Set Bot Commands</h4>
-                    <p className="text-slate-400 mt-0.5">
-                      In BotFather, send <code className="text-pink-400 bg-slate-800 px-1 py-0.5 rounded">/setcommands</code> and paste:
-                    </p>
-                    <div className="bg-slate-850 p-2.5 rounded-xl font-mono text-[11px] text-slate-300 border border-slate-700 mt-1">
-                      start - Launch Monetag Earn Mini App<br />
-                      earn - Watch Rewarded Ads & Earn<br />
-                      balance - Check Coins & Withdraw<br />
-                      invite - Referral Link & Commissions<br />
-                      help - Support & Earning Guide
-                    </div>
                   </div>
                 </div>
               </div>
@@ -234,17 +215,17 @@ bot.onText(/\\/balance/, (msg) => {
           {activeTab === 'code' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-200">bot.js (Node.js Telegram Bot Handler)</span>
+                <span className="font-extrabold text-slate-900">bot.js (Node.js Telegram Bot Handler)</span>
                 <button
                   onClick={() => copyToClipboard(sampleBotCode, 'bot_code')}
-                  className="px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 border border-cyan-500/30 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 gold-btn-gradient text-slate-950 font-black text-xs rounded-xl flex items-center gap-1.5 shadow-xs"
                 >
                   {copiedSection === 'bot_code' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedSection === 'bot_code' ? 'Copied!' : 'Copy Script'}</span>
                 </button>
               </div>
 
-              <pre className="p-3 bg-slate-950 rounded-2xl border border-slate-800 text-[11px] font-mono text-cyan-300 overflow-x-auto max-h-72">
+              <pre className="p-3.5 bg-slate-900 rounded-2xl border border-slate-800 text-[11px] font-mono text-amber-300 overflow-x-auto max-h-72">
                 <code>{sampleBotCode}</code>
               </pre>
             </div>
@@ -252,43 +233,11 @@ bot.onText(/\\/balance/, (msg) => {
 
           {activeTab === 'monetag' && (
             <div className="space-y-3">
-              <div className="p-3.5 bg-slate-800/60 border border-slate-700/60 rounded-2xl">
-                <h4 className="font-bold text-slate-100 text-sm mb-1">How Monetag Monetizes Your Telegram Mini App</h4>
-                <p className="text-slate-400 text-xs">
-                  Monetag is one of the highest-paying ad networks for Telegram Mini App traffic. By placing Rewarded Interstitial zones and Direct SmartLinks inside the app, you earn up to $2.00 - $12.00+ CPM depending on user geography.
+              <div className="p-3.5 bg-[#FAF7EE] border border-amber-200/80 rounded-2xl">
+                <h4 className="font-black text-slate-900 text-sm mb-1">Monetag High-CPM Video Ad Integration</h4>
+                <p className="text-slate-600 text-xs">
+                  Active Monetag Rewarded Zone <span className="font-mono font-bold text-amber-700">#11679016</span> is loaded directly into the app. When users complete video ads, they get credited instantly.
                 </p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="p-3 bg-slate-850 border border-slate-800 rounded-xl flex items-start gap-2.5">
-                  <span className="text-lg">🎬</span>
-                  <div>
-                    <div className="font-bold text-slate-200">Rewarded Interstitial Zone</div>
-                    <div className="text-slate-400 text-[11px]">
-                      Configured Zone ID: <span className="text-cyan-400 font-mono font-bold">#{monetagConfig.rewardedZoneId}</span>. Users willingly watch 15-30s videos to earn coins. Highest engagement & CPM!
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 bg-slate-850 border border-slate-800 rounded-xl flex items-start gap-2.5">
-                  <span className="text-lg">🔗</span>
-                  <div>
-                    <div className="font-bold text-slate-200">Direct SmartLink Quests</div>
-                    <div className="text-slate-400 text-[11px]">
-                      Smartlinks route users to top-bidding advertisers. Users complete task countdowns and earn higher coin rewards.
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-3 bg-slate-850 border border-slate-800 rounded-xl flex items-start gap-2.5">
-                  <span className="text-lg">💰</span>
-                  <div>
-                    <div className="font-bold text-slate-200">Revenue Split (Win-Win)</div>
-                    <div className="text-slate-400 text-[11px]">
-                      Current Owner margin: <span className="text-emerald-400 font-bold">{monetagConfig.ownerRevenueSharePercent}%</span>. The remaining {100 - monetagConfig.ownerRevenueSharePercent}% is distributed to active users in crypto/coins.
-                    </div>
-                  </div>
-                </div>
               </div>
 
               <div className="pt-2">
@@ -296,7 +245,7 @@ bot.onText(/\\/balance/, (msg) => {
                   href="https://monetag.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold rounded-2xl flex items-center justify-center gap-2 shadow-md shadow-cyan-500/25"
+                  className="w-full py-3.5 gold-btn-gradient text-slate-950 font-black rounded-2xl flex items-center justify-center gap-2 shadow-xs"
                 >
                   <span>Open Monetag Publisher Dashboard</span>
                   <ExternalLink className="w-4 h-4" />
@@ -307,10 +256,10 @@ bot.onText(/\\/balance/, (msg) => {
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-slate-850 border-t border-slate-800 flex justify-end">
+        <div className="p-4 bg-[#FAF7EE] border-t border-amber-200/70 flex justify-end">
           <button
             onClick={() => setShowBotSetupModal(false)}
-            className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl transition-colors"
+            className="px-5 py-2.5 bg-white border border-amber-200 text-slate-800 font-bold text-xs rounded-xl shadow-xs hover:bg-slate-50 transition-colors"
           >
             Done
           </button>

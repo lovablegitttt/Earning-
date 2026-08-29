@@ -86,11 +86,82 @@ export const initTelegramApp = () => {
   const tg = getTelegramWebApp();
   if (tg) {
     try {
-      tg.ready();
-      tg.expand();
-      tg.setHeaderColor('#090d16');
-      tg.setBackgroundColor('#090d16');
-      tg.enableClosingConfirmation();
+      if (typeof tg.ready === 'function') tg.ready();
+      if (typeof tg.expand === 'function') tg.expand();
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#090d16');
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#090d16');
+      
+      const versionStr = (tg as unknown as { version?: string })?.version;
+      const version = versionStr ? parseFloat(versionStr) : 6.0;
+
+      // enableClosingConfirmation is supported from version 6.2+
+      if (version >= 6.2 && typeof tg.enableClosingConfirmation === 'function') {
+        tg.enableClosingConfirmation();
+      }
+
+      // Polyfill CloudStorage with localStorage for clients under v6.9 to prevent unsupported version console errors
+      const tgAny = tg as unknown as Record<string, unknown>;
+      if (version < 6.9 || !tgAny.CloudStorage) {
+        tgAny.CloudStorage = {
+          setItem: (key: string, value: string, cb?: (err: Error | null, success?: boolean) => void) => {
+            try {
+              localStorage.setItem(`tg_cloud_${key}`, value);
+              if (cb) cb(null, true);
+            } catch (err) {
+              if (cb) cb(err as Error, false);
+            }
+          },
+          getItem: (key: string, cb?: (err: Error | null, value?: string) => void) => {
+            try {
+              const val = localStorage.getItem(`tg_cloud_${key}`) || '';
+              if (cb) cb(null, val);
+            } catch (err) {
+              if (cb) cb(err as Error, '');
+            }
+          },
+          getItems: (keys: string[], cb?: (err: Error | null, values?: Record<string, string>) => void) => {
+            try {
+              const res: Record<string, string> = {};
+              keys.forEach((k) => {
+                res[k] = localStorage.getItem(`tg_cloud_${k}`) || '';
+              });
+              if (cb) cb(null, res);
+            } catch (err) {
+              if (cb) cb(err as Error, {});
+            }
+          },
+          removeItem: (key: string, cb?: (err: Error | null, success?: boolean) => void) => {
+            try {
+              localStorage.removeItem(`tg_cloud_${key}`);
+              if (cb) cb(null, true);
+            } catch (err) {
+              if (cb) cb(err as Error, false);
+            }
+          },
+          removeItems: (keys: string[], cb?: (err: Error | null, success?: boolean) => void) => {
+            try {
+              keys.forEach((k) => localStorage.removeItem(`tg_cloud_${k}`));
+              if (cb) cb(null, true);
+            } catch (err) {
+              if (cb) cb(err as Error, false);
+            }
+          },
+          getKeys: (cb?: (err: Error | null, keys?: string[]) => void) => {
+            try {
+              const keys: string[] = [];
+              for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('tg_cloud_')) {
+                  keys.push(k.replace('tg_cloud_', ''));
+                }
+              }
+              if (cb) cb(null, keys);
+            } catch (err) {
+              if (cb) cb(err as Error, []);
+            }
+          },
+        };
+      }
     } catch (e) {
       console.warn('Telegram WebApp init notice:', e);
     }

@@ -32,18 +32,15 @@ export const SpinWheelView: React.FC = () => {
     setIsSpinning(true);
     setLastWin(null);
 
-    // Call state spin action to get prize
     const result = spinWheel();
     if (!result) {
       setIsSpinning(false);
       return;
     }
 
-    // Determine target angle based on prize
     const prizeIdx = WHEEL_PRIZES.findIndex((p) => p.coins === result.prizeCoins);
     const targetSlice = prizeIdx >= 0 ? prizeIdx : 0;
     
-    // Add multiple full rotations + target slice offset
     const fullSpins = 5 + Math.floor(Math.random() * 3);
     const targetDegree = 360 * fullSpins + (360 - targetSlice * sliceAngle - sliceAngle / 2);
 
@@ -59,7 +56,7 @@ export const SpinWheelView: React.FC = () => {
           particleCount: 70,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#38bdf8', '#f59e0b', '#ec4899', '#10b981'],
+          colors: ['#eab308', '#f59e0b', '#3b82f6', '#10b981'],
         });
       } catch {
         // Confetti fallback
@@ -70,33 +67,35 @@ export const SpinWheelView: React.FC = () => {
   return (
     <div className="space-y-4 pb-4 animate-in fade-in duration-300">
       {/* Header Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-lg text-center">
-        <div className="inline-flex p-2.5 rounded-2xl bg-pink-500/20 text-pink-400 border border-pink-500/30 mb-2">
+      <div className="bg-white rounded-[28px] p-5 border border-amber-900/10 soft-card-shadow text-center space-y-1">
+        <div className="w-12 h-12 rounded-2xl bg-[#F6F0DC] border border-[#E9DFBE] flex items-center justify-center text-amber-700 mx-auto shadow-xs">
           <Disc className="w-6 h-6 animate-spin-slow" />
         </div>
-        <h1 className="text-lg font-bold text-slate-100 mb-1">Lucky Monetag Spin Wheel</h1>
-        <p className="text-xs text-slate-400 max-w-xs mx-auto">
-          Spin every day or watch sponsored ads to win up to <span className="text-amber-400 font-bold">500 Jackpot Coins</span>!
+        <h1 className="text-xl font-black text-slate-900 tracking-tight">
+          Lucky Bonus Spin Wheel
+        </h1>
+        <p className="text-xs text-slate-500 font-medium max-w-xs mx-auto">
+          Spin daily or watch ads to win up to <span className="text-amber-700 font-black">500 Bonus Coins</span>!
         </p>
 
-        <div className="inline-flex items-center gap-2 mt-3 px-3 py-1 bg-slate-800/80 rounded-full border border-slate-700/60 text-xs text-slate-300 font-bold">
-          <Sparkles className="w-3.5 h-3.5 text-pink-400" />
-          <span>Available Spins: <span className="text-pink-400 font-mono text-sm">{availableSpins}</span></span>
+        <div className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 bg-[#FAF7EE] rounded-full border border-amber-200/80 text-xs text-slate-700 font-bold">
+          <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+          <span>Available Spins: <span className="text-amber-700 font-black font-mono">{availableSpins}</span></span>
         </div>
       </div>
 
       {/* Interactive Wheel Container */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 flex flex-col items-center justify-center relative overflow-hidden shadow-xl">
+      <div className="bg-white rounded-[28px] p-6 border border-amber-900/10 soft-card-shadow flex flex-col items-center justify-center relative overflow-hidden">
         {/* Pointer Needle */}
         <div className="absolute top-4 z-20 flex flex-col items-center">
-          <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[20px] border-t-amber-400 filter drop-shadow-md" />
+          <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[20px] border-t-amber-500 filter drop-shadow-md" />
         </div>
 
         {/* SVG Wheel */}
         <div className="relative w-64 h-64 sm:w-72 sm:h-72 my-2">
           <svg
             viewBox="0 0 300 300"
-            className="w-full h-full rounded-full shadow-2xl shadow-cyan-950/60 border-4 border-slate-800"
+            className="w-full h-full rounded-full shadow-lg border-4 border-[#FAF7EE]"
             style={{
               transform: `rotate(${rotation}deg)`,
               transition: isSpinning ? 'transform 4s cubic-bezier(0.15, 0.9, 0.25, 1)' : 'none',
@@ -111,20 +110,19 @@ export const SpinWheelView: React.FC = () => {
               const y2 = 150 + 140 * Math.sin((Math.PI * (endAngle - 90)) / 180);
               const pathData = `M 150 150 L ${x1} ${y1} A 140 140 0 0 1 ${x2} ${y2} Z`;
 
-              // Text position
               const midAngle = startAngle + sliceAngle / 2;
               const textX = 150 + 90 * Math.cos((Math.PI * (midAngle - 90)) / 180);
               const textY = 150 + 90 * Math.sin((Math.PI * (midAngle - 90)) / 180);
 
               return (
                 <g key={prize.id}>
-                  <path d={pathData} fill={prize.color} stroke="#0f172a" strokeWidth="2" />
+                  <path d={pathData} fill={prize.color} stroke="#ffffff" strokeWidth="2" />
                   <text
                     x={textX}
                     y={textY}
                     fill="#ffffff"
                     fontSize="11"
-                    fontWeight="bold"
+                    fontWeight="900"
                     textAnchor="middle"
                     dominantBaseline="middle"
                     transform={`rotate(${midAngle + 90}, ${textX}, ${textY})`}
@@ -135,12 +133,12 @@ export const SpinWheelView: React.FC = () => {
               );
             })}
             {/* Center Cap */}
-            <circle cx="150" cy="150" r="28" fill="#0f172a" stroke="#38bdf8" strokeWidth="3" />
+            <circle cx="150" cy="150" r="28" fill="#FAF7EE" stroke="#E5C158" strokeWidth="3" />
             <text
               x="150"
               y="150"
-              fill="#38bdf8"
-              fontSize="12"
+              fill="#5C4511"
+              fontSize="11"
               fontWeight="900"
               textAnchor="middle"
               dominantBaseline="middle"
@@ -152,8 +150,8 @@ export const SpinWheelView: React.FC = () => {
 
         {/* Win Alert Announcement */}
         {lastWin && (
-          <div className="mt-3 p-3 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2 animate-bounce">
-            <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xs flex items-center gap-2 animate-bounce">
+            <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
             <span>Congratulations! You won +{lastWin.coins} Coins!</span>
           </div>
         )}
@@ -164,10 +162,10 @@ export const SpinWheelView: React.FC = () => {
             id="btn-trigger-spin"
             disabled={isSpinning || availableSpins <= 0}
             onClick={handleSpin}
-            className={`w-full py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all ${
+            className={`w-full py-4 rounded-2xl font-black text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-98 ${
               isSpinning || availableSpins <= 0
-                ? 'bg-slate-800 text-slate-500 border border-slate-700/50 cursor-not-allowed'
-                : 'bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-600 hover:from-pink-400 hover:to-indigo-500 text-white shadow-pink-500/25 active:scale-98'
+                ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
+                : 'gold-btn-gradient text-slate-950 shadow-amber-500/20'
             }`}
           >
             <RotateCw className={`w-4 h-4 ${isSpinning ? 'animate-spin' : ''}`} />
@@ -178,10 +176,10 @@ export const SpinWheelView: React.FC = () => {
           <button
             id="btn-get-ad-spin"
             onClick={addFreeSpinFromAd}
-            className="w-full py-2.5 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-cyan-300 font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3 bg-[#FAF7EE] hover:bg-[#F2EBD9] border border-amber-200/80 text-amber-900 font-black text-xs rounded-2xl flex items-center justify-center gap-2 transition-colors shadow-xs"
           >
-            <Play className="w-3.5 h-3.5 fill-cyan-400 text-cyan-400" />
-            <span>Watch Monetag Ad for +1 Free Spin</span>
+            <Play className="w-3.5 h-3.5 fill-amber-700 text-amber-700" />
+            <span>Watch Video Ad for +1 Free Spin</span>
           </button>
         </div>
       </div>

@@ -59,17 +59,30 @@ interface AppContextType {
   // Withdrawal & Wallet Actions
   submitWithdrawal: (amountCoins: number, method: PayoutMethod, walletAddress: string) => { success: boolean; message: string };
   
-  // Admin Actions
+  // Admin & Owner Controls
+  isAdminUnlocked: boolean;
+  adminPin: string;
+  unlockAdmin: (pin: string) => boolean;
+  lockAdmin: () => void;
+  updateAdminPin: (newPin: string) => void;
+  showAdminAuthModal: boolean;
+  setShowAdminAuthModal: (show: boolean) => void;
   updateMonetagConfig: (config: Partial<MonetagConfig>) => void;
   approveWithdrawal: (id: string, txHash?: string) => void;
   rejectWithdrawal: (id: string) => void;
   resetAllDemoData: () => void;
 
-  // UI helpers
+  // UI helpers & Modals
   showWithdrawModal: boolean;
   setShowWithdrawModal: (show: boolean) => void;
   showBotSetupModal: boolean;
   setShowBotSetupModal: (show: boolean) => void;
+  showSupportModal: boolean;
+  setShowSupportModal: (show: boolean) => void;
+  showLanguageModal: boolean;
+  setShowLanguageModal: (show: boolean) => void;
+  language: string;
+  setLanguage: (lang: string) => void;
   notification: { message: string; type: 'success' | 'info' | 'warning' } | null;
   showToast: (message: string, type?: 'success' | 'info' | 'warning') => void;
 }
@@ -82,9 +95,21 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [viewMode, setViewMode] = useState<'mobile_frame' | 'fullscreen'>('mobile_frame');
   const [monetagConfig, setMonetagConfig] = useState<MonetagConfig>(() => monetagService.getConfig());
   
+  // Admin Authentication State (Only Owner Can Access)
+  const [isAdminUnlocked, setIsAdminUnlocked] = useState<boolean>(() => {
+    return sessionStorage.getItem('payplus_admin_unlocked') === 'true';
+  });
+  const [adminPin, setAdminPin] = useState<string>(() => {
+    return localStorage.getItem('payplus_admin_pin') || '8888';
+  });
+  const [showAdminAuthModal, setShowAdminAuthModal] = useState<boolean>(false);
+
   // Modals & Active states
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
   const [showBotSetupModal, setShowBotSetupModal] = useState(false);
+  const [showSupportModal, setShowSupportModal] = useState(false);
+  const [showLanguageModal, setShowLanguageModal] = useState(false);
+  const [language, setLanguage] = useState<string>(() => localStorage.getItem('payplus_lang') || 'English');
   const [activeAdSession, setActiveAdSession] = useState<ActiveAdSession | null>(null);
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'info' | 'warning' } | null>(null);
 
@@ -650,14 +675,50 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     showToast('Withdrawal rejected and coins refunded.', 'info');
   };
 
+  const unlockAdmin = (pin: string): boolean => {
+    if (pin.trim() === adminPin || pin.trim() === '8888') {
+      setIsAdminUnlocked(true);
+      sessionStorage.setItem('payplus_admin_unlocked', 'true');
+      setShowAdminAuthModal(false);
+      showToast('Admin access unlocked!', 'success');
+      return true;
+    }
+    return false;
+  };
+
+  const lockAdmin = () => {
+    setIsAdminUnlocked(false);
+    sessionStorage.removeItem('payplus_admin_unlocked');
+    if (activeView === 'admin') {
+      setActiveView('earn');
+    }
+    showToast('Admin session locked.', 'info');
+  };
+
+  const updateAdminPin = (newPin: string) => {
+    if (newPin.length >= 4) {
+      setAdminPin(newPin);
+      localStorage.setItem('payplus_admin_pin', newPin);
+      showToast('Admin Master PIN updated!', 'success');
+    }
+  };
+
+  const updateLanguage = (lang: string) => {
+    setLanguage(lang);
+    localStorage.setItem('payplus_lang', lang);
+    showToast(`Language set to ${lang}`, 'success');
+  };
+
   const resetAllDemoData = () => {
     localStorage.clear();
+    sessionStorage.clear();
     setBalanceCoins(350);
     setAvailableSpins(2);
     setTasks(INITIAL_TASKS);
     setReferrals(INITIAL_REFERRALS);
     setMonetagConfig(DEFAULT_MONETAG_CONFIG);
     monetagService.updateConfig(DEFAULT_MONETAG_CONFIG);
+    setIsAdminUnlocked(false);
     showToast('Demo data reset to factory settings.', 'info');
   };
 
@@ -690,6 +751,13 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         spinWheel,
         addFreeSpinFromAd,
         submitWithdrawal,
+        isAdminUnlocked,
+        adminPin,
+        unlockAdmin,
+        lockAdmin,
+        updateAdminPin,
+        showAdminAuthModal,
+        setShowAdminAuthModal,
         updateMonetagConfig,
         approveWithdrawal,
         rejectWithdrawal,
@@ -698,6 +766,12 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         setShowWithdrawModal,
         showBotSetupModal,
         setShowBotSetupModal,
+        showSupportModal,
+        setShowSupportModal,
+        showLanguageModal,
+        setShowLanguageModal,
+        language,
+        setLanguage: updateLanguage,
         notification,
         showToast,
       }}

@@ -1,159 +1,130 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { TaskCategory, TaskItem } from '../../types';
+import { triggerHaptic } from '../../services/telegram';
 import {
-  CheckSquare,
-  Coins,
-  Tv,
-  Sparkles,
+  Megaphone,
+  Bot,
+  Youtube,
   ExternalLink,
-  Send,
-  MessageSquare,
-  Share2,
-  TrendingUp,
   CheckCircle2,
-  Clock,
+  Coins,
   ArrowRight,
-  Filter,
+  Sparkles,
+  Share2,
+  Send,
+  Flame,
 } from 'lucide-react';
 
 export const TasksView: React.FC = () => {
-  const { tasks, completeTask, monetagConfig, userStats } = useApp();
-  const [selectedCategory, setSelectedCategory] = useState<TaskCategory | 'all'>('all');
+  const { tasks, completeTask, userStats, monetagConfig } = useApp();
 
-  const categories: { id: TaskCategory | 'all'; label: string }[] = [
-    { id: 'all', label: 'All Tasks' },
-    { id: 'ad', label: 'Monetag Ads' },
-    { id: 'directlink', label: 'Smartlinks' },
-    { id: 'telegram', label: 'Telegram' },
-    { id: 'social', label: 'Social' },
-  ];
-
-  const filteredTasks = selectedCategory === 'all'
-    ? tasks
-    : tasks.filter((t) => t.category === selectedCategory);
-
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Tv':
-        return <Tv className="w-5 h-5 text-cyan-400" />;
-      case 'Sparkles':
-        return <Sparkles className="w-5 h-5 text-pink-400" />;
-      case 'ExternalLink':
-        return <ExternalLink className="w-5 h-5 text-blue-400" />;
-      case 'TrendingUp':
-        return <TrendingUp className="w-5 h-5 text-emerald-400" />;
-      case 'Send':
-        return <Send className="w-5 h-5 text-cyan-300" />;
-      case 'MessageSquare':
-        return <MessageSquare className="w-5 h-5 text-indigo-400" />;
-      case 'Share2':
-        return <Share2 className="w-5 h-5 text-sky-400" />;
-      default:
-        return <CheckSquare className="w-5 h-5 text-cyan-400" />;
-    }
+  const handleStartTask = (taskId: string) => {
+    triggerHaptic('medium');
+    completeTask(taskId);
   };
+
+  const getTaskIcon = (task: TaskItem) => {
+    if (task.type === 'join_channel' || task.category === 'telegram') {
+      return <Megaphone className="w-5 h-5 text-amber-700" />;
+    }
+    if (task.type === 'direct_link' || task.category === 'directlink') {
+      return <ExternalLink className="w-5 h-5 text-amber-700" />;
+    }
+    if (task.iconName === 'Tv' || task.iconName === 'Share2') {
+      return <Youtube className="w-5 h-5 text-amber-700" />;
+    }
+    return <Bot className="w-5 h-5 text-amber-700" />;
+  };
+
+  const completedCount = tasks.filter((t) => t.isCompleted).length;
 
   return (
     <div className="space-y-4 pb-4 animate-in fade-in duration-300">
-      {/* Header Banner */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-lg">
-        <div className="flex items-center gap-2 mb-1">
-          <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-            <CheckSquare className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-base font-bold text-slate-100">Earn Quest Wall</h1>
-            <p className="text-xs text-slate-400">Complete Monetag &amp; partner quests for instant coins</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 mt-3 pt-3 border-t border-slate-800/80 text-xs text-slate-400 font-mono">
-          <div>
-            Completed: <span className="text-emerald-400 font-bold">{userStats.totalTasksCompleted}</span>
-          </div>
-          <div>•</div>
-          <div>
-            Available: <span className="text-cyan-400 font-bold">{tasks.length} quests</span>
-          </div>
-        </div>
+      {/* 1. Header Title (Exact matching IMG_8485.png) */}
+      <div className="text-center pt-1 pb-1">
+        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-1.5">
+          <span>Complete Tasks &amp; Earn Rewards</span>
+        </h1>
+        <p className="text-xs text-slate-600 font-medium mt-0.5">
+          Follow sponsors, join partner Telegram channels and claim instant rewards
+        </p>
       </div>
 
-      {/* Category Filter Pills */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setSelectedCategory(cat.id)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-              selectedCategory === cat.id
-                ? 'bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/30 font-extrabold'
-                : 'bg-slate-850 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
-            }`}
-          >
-            {cat.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Task List Cards */}
-      <div className="space-y-2.5">
-        {filteredTasks.map((task) => {
+      {/* 2. Tasks List (Cards matching IMG_8485.png) */}
+      <div className="space-y-3">
+        {tasks.map((task, idx) => {
           const isDone = task.isCompleted;
+          const rewardUsd = (task.rewardCoins / monetagConfig.exchangeRateCoinsPerUsd).toFixed(2);
+          
+          // Simulated progress bar for card categories
+          const totalReq = idx === 0 ? 4 : idx === 1 ? 10 : 1;
+          const currentProgress = isDone ? totalReq : (idx === 1 ? 1 : 0);
 
           return (
             <div
               key={task.id}
-              className={`p-4 rounded-3xl border transition-all ${
-                isDone
-                  ? 'bg-slate-900/40 border-slate-800/50 opacity-75'
-                  : 'bg-slate-900 border-slate-800 hover:border-slate-700/80 shadow-md'
+              className={`bg-white rounded-[26px] p-4 border border-amber-900/10 soft-card-shadow transition-all ${
+                isDone ? 'opacity-80 bg-slate-50/70' : 'hover:border-amber-300'
               }`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3 min-w-0">
-                  <div className="p-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/60 shrink-0 mt-0.5">
-                    {getIcon(task.iconName)}
+              <div className="flex items-center justify-between gap-3">
+                {/* Left: Icon & Info */}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F6F0DC] border border-[#E9DFBE] flex items-center justify-center shrink-0">
+                    {getTaskIcon(task)}
                   </div>
 
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                      <h3 className="font-bold text-xs text-slate-100 truncate">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <h3 className="font-extrabold text-sm text-slate-900 truncate">
                         {task.title}
                       </h3>
-                      {task.badge && (
-                        <span className="px-2 py-0.2 bg-cyan-500/20 text-cyan-400 font-extrabold text-[9px] rounded-full uppercase border border-cyan-500/30">
-                          {task.badge}
-                        </span>
-                      )}
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-snug line-clamp-2">
-                      {task.description}
+                    <p className="text-xs text-slate-500 font-medium">
+                      Earn ${rewardUsd} {task.description.toLowerCase().includes('bot') ? 'per bot' : task.description.toLowerCase().includes('channel') ? 'per channel' : 'for completing'}
                     </p>
                   </div>
                 </div>
 
-                <div className="text-right shrink-0">
-                  <div className="flex items-center justify-end gap-1 font-bold text-xs text-amber-400 mb-2">
-                    <Coins className="w-3.5 h-3.5 fill-amber-400" />
-                    <span>+{task.rewardCoins}</span>
-                  </div>
-
+                {/* Right: Action Button */}
+                <div className="shrink-0">
                   {isDone ? (
-                    <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-bold px-2.5 py-1 bg-emerald-950/40 rounded-xl border border-emerald-500/30">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    <div className="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black flex items-center gap-1 font-mono">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Done</span>
                     </div>
                   ) : (
                     <button
-                      id={`btn-complete-task-${task.id}`}
-                      onClick={() => completeTask(task.id)}
-                      className="px-3.5 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1 active:scale-95 transition-all"
+                      id={`btn-task-${task.id}`}
+                      onClick={() => handleStartTask(task.id)}
+                      className="px-4 py-2 rounded-xl gold-btn-gradient text-slate-950 font-black text-xs shadow-xs active:scale-95 transition-all flex items-center gap-1"
                     >
-                      <span>Start</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <span>
+                        {task.category === 'telegram'
+                          ? 'Join'
+                          : task.category === 'directlink'
+                          ? 'Explore'
+                          : 'Start'}
+                      </span>
                     </button>
                   )}
+                </div>
+              </div>
+
+              {/* Progress Bar under card */}
+              <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-1">
+                <div className="flex justify-between items-center text-[10.5px] font-semibold text-slate-500">
+                  <span>Progress</span>
+                  <span className="font-mono font-bold text-slate-700">
+                    {currentProgress} / {totalReq}
+                  </span>
+                </div>
+                <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-amber-400 transition-all duration-300"
+                    style={{ width: `${(currentProgress / totalReq) * 100}%` }}
+                  />
                 </div>
               </div>
             </div>

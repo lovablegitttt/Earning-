@@ -54,7 +54,7 @@ export interface Transaction {
   status: 'completed' | 'pending' | 'rejected';
 }
 
-export type PayoutMethod = 'ton' | 'usdt_trc20' | 'telegram_stars' | 'payeer' | 'binance_pay';
+export type PayoutMethod = 'usdt_trc20' | 'paypal' | 'mobile_topup' | 'ton' | 'telegram_stars' | 'payeer';
 
 export interface WithdrawalRequest {
   id: string;

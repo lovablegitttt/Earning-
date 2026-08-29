@@ -1,6 +1,6 @@
 {
-  "name": "Monetag Earn Bot - Telegram Mini App",
-  "description": "Telegram Mini App and Bot monetization platform integrating Monetag ad placements for Watch-to-Earn, tasks, referrals, and user-owner revenue sharing.",
+  "name": "PayPlus - Earning Mini App",
+  "description": "Watch-to-Earn Telegram Mini App with Monetag rewarded ad integrations, tasks, referral rewards, and secure owner monetization panel.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

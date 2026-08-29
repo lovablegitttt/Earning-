@@ -41,7 +41,6 @@ export const AdPlayerModal: React.FC = () => {
           triggerHaptic('success');
           return 0;
         }
-        // Allow skip after 5 seconds if not rewarded, but rewarded needs full completion
         if (duration - prev >= 5 && activeAdSession.type === 'direct_link') {
           setCanSkip(true);
         }
@@ -73,24 +72,24 @@ export const AdPlayerModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-3xl overflow-hidden shadow-2xl shadow-cyan-950/50 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="relative w-full max-w-md bg-white border border-amber-900/10 rounded-[32px] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
         {/* Ad Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-slate-850 border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#FAF7EE] border-b border-amber-200/70">
           <div className="flex items-center gap-2">
-            <div className="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 text-[11px] font-bold tracking-wide uppercase flex items-center gap-1">
-              <ShieldCheck className="w-3 h-3" />
+            <div className="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300/80 text-amber-800 text-[11px] font-black tracking-wide uppercase flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
               <span>Monetag Ad</span>
             </div>
-            <span className="text-xs text-slate-400 font-mono">
-              Zone #{monetagConfig.rewardedZoneId || '8872914'}
+            <span className="text-xs text-slate-500 font-mono">
+              Zone #{monetagConfig.rewardedZoneId || '11679016'}
             </span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsMuted(!isMuted)}
-              className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
+              className="p-1.5 rounded-xl bg-white border border-amber-200 text-slate-600 hover:text-slate-900 transition-colors shadow-xs"
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
@@ -98,8 +97,8 @@ export const AdPlayerModal: React.FC = () => {
             <button
               id="btn-close-ad-modal"
               onClick={handleClose}
-              className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
-              title={isCompleted ? 'Close and Claim' : 'Skip (No Reward)'}
+              className="p-1.5 rounded-xl bg-white border border-amber-200 text-slate-600 hover:text-slate-900 transition-colors shadow-xs"
+              title={isCompleted ? 'Close and Claim' : 'Skip'}
             >
               <X className="w-4 h-4" />
             </button>
@@ -107,50 +106,50 @@ export const AdPlayerModal: React.FC = () => {
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-slate-800 h-1.5 relative overflow-hidden">
+        <div className="w-full bg-slate-100 h-2 relative overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 transition-all duration-1000 ease-linear"
+            className="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 transition-all duration-1000 ease-linear"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
         {/* Main Ad Stage / Simulation Visualizer */}
-        <div className="p-5 flex-1 flex flex-col items-center justify-center text-center bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 relative min-h-[260px]">
+        <div className="p-6 flex-1 flex flex-col items-center justify-center text-center bg-white relative min-h-[260px]">
           {/* Animated sponsor graphics */}
           <div className="relative mb-4">
-            <div className="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-500 flex items-center justify-center shadow-lg shadow-cyan-500/25 animate-pulse">
-              <Play className="w-10 h-10 text-white fill-white translate-x-0.5" />
+            <div className="w-24 h-24 rounded-[28px] bg-gradient-to-tr from-[#3C2C10] to-[#563F12] flex items-center justify-center shadow-lg gold-card-shadow animate-pulse">
+              <Play className="w-10 h-10 text-amber-300 fill-amber-300 translate-x-0.5" />
             </div>
-            <div className="absolute -bottom-2 -right-2 px-2.5 py-1 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-full shadow-md flex items-center gap-1">
+            <div className="absolute -bottom-2 -right-2 px-3 py-1 bg-amber-400 text-slate-950 font-black text-xs rounded-full shadow-md flex items-center gap-1">
               <Coins className="w-3.5 h-3.5 fill-slate-950" />
               <span>+{activeAdSession.rewardCoins}</span>
             </div>
           </div>
 
-          <h3 className="text-lg font-bold text-slate-100 mb-1">
+          <h3 className="text-lg font-black text-slate-900 mb-1">
             {activeAdSession.title}
           </h3>
-          <p className="text-xs text-slate-400 max-w-xs mb-4">
+          <p className="text-xs text-slate-500 max-w-xs mb-4 font-medium">
             {isCompleted
-              ? 'Ad verification complete! Tap the button below to collect your coins.'
-              : `Watch sponsored placement for ${timeLeft}s to earn your crypto reward.`}
+              ? 'Ad verification complete! Tap the button below to collect your reward.'
+              : `Watch sponsored placement for ${timeLeft}s to earn your cash & crypto reward.`}
           </p>
 
           {/* Monetag Sponsor Spotlight Box */}
-          <div className="w-full bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3 mb-2 flex items-center justify-between text-left">
+          <div className="w-full bg-[#FAF7EE] border border-amber-200/80 rounded-2xl p-3 mb-2 flex items-center justify-between text-left">
             <div className="min-w-0 pr-2">
-              <div className="text-[10px] uppercase text-cyan-400 font-bold tracking-wider">
+              <div className="text-[10px] uppercase text-amber-700 font-black tracking-wider">
                 Sponsored Direct Link
               </div>
-              <div className="text-xs font-semibold text-slate-200 truncate">
-                Monetag Premium Ads & Traffic Monetization
+              <div className="text-xs font-bold text-slate-800 truncate">
+                Monetag Premium Ads &amp; Monetization
               </div>
             </div>
             <a
               href="https://monetag.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl flex items-center gap-1 shrink-0 transition-colors shadow-sm"
+              className="px-3 py-1.5 gold-btn-gradient text-slate-950 font-black text-xs rounded-xl flex items-center gap-1 shrink-0 transition-colors shadow-xs"
             >
               <span>Visit</span>
               <ExternalLink className="w-3 h-3" />
@@ -159,12 +158,12 @@ export const AdPlayerModal: React.FC = () => {
         </div>
 
         {/* Ad Footer Actions */}
-        <div className="p-4 bg-slate-850 border-t border-slate-800 flex flex-col gap-2">
+        <div className="p-4 bg-[#FAF7EE] border-t border-amber-200/70 flex flex-col gap-2">
           {isCompleted ? (
             <button
               id="btn-claim-ad-reward"
               onClick={handleClaimReward}
-              className="w-full py-3.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all transform active:scale-98"
+              className="w-full py-4 gold-btn-gradient text-slate-950 font-black text-sm rounded-2xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-98"
             >
               <CheckCircle2 className="w-5 h-5 text-slate-950" />
               <span>Claim +{activeAdSession.rewardCoins} Coins Reward</span>
@@ -173,16 +172,16 @@ export const AdPlayerModal: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 disabled
-                className="flex-1 py-3 bg-slate-800 text-slate-400 font-semibold text-sm rounded-2xl flex items-center justify-center gap-2 cursor-not-allowed border border-slate-700/50"
+                className="flex-1 py-3.5 bg-slate-100 text-slate-400 font-bold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-not-allowed border border-slate-200"
               >
-                <Lock className="w-4 h-4 text-slate-500" />
+                <Lock className="w-4 h-4 text-slate-400" />
                 <span>Reward unlocks in {timeLeft}s</span>
               </button>
 
               {canSkip && (
                 <button
                   onClick={cancelActiveAdSession}
-                  className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-2xl transition-colors"
+                  className="px-4 py-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-2xl transition-colors"
                 >
                   Skip
                 </button>
@@ -190,8 +189,8 @@ export const AdPlayerModal: React.FC = () => {
             </div>
           )}
 
-          <div className="text-center text-[11px] text-slate-400 font-mono">
-            Powered by Monetag Telegram Ad Network &bull; Anti-bot Verified
+          <div className="text-center text-[10.5px] text-slate-500 font-medium">
+            Powered by Monetag Telegram Ad Network &bull; Zone 11679016
           </div>
         </div>
       </div>
