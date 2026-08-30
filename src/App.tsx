@@ -1,4 +1,5 @@
 import React from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { PayPlusHeader } from './components/layout/PayPlusHeader';
 import { BottomNavigation } from './components/layout/BottomNavigation';
@@ -127,6 +128,7 @@ export default function App() {
   return (
     <AppProvider>
       <MainLayout />
+      <Analytics />
     </AppProvider>
   );
 }
